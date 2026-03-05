@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-blue: #0a2a4b;
+  --color-brown-border: #633e19;
+  --color-white-background: #f5f5f5;
+}
+
+body {
+  background-color: var(--white-background);
+}
+
+button {
+  background-color: var(--color-primary-blue);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  width: 100%;
+}
+
+input {
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+}
