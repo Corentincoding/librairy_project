@@ -12,7 +12,7 @@
 
           <p v-if="error" class="error">{{ error }}</p>
 
-          <button type="submit">Créer le compte</button>
+          <button type="submit" class="btn">Créer le compte</button>
         </form>
       </div>
     </div>

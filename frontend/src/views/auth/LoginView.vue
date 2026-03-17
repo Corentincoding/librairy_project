@@ -12,7 +12,7 @@
 
           <p v-if="error" class="text-red-400 text-sm">{{ error }}</p>
 
-          <button type="submit">
+          <button type="submit" class="btn">
             Se connecter
           </button>
         </form>

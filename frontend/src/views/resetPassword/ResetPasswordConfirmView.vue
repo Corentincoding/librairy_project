@@ -38,7 +38,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import authService from '../../api/modules/AuthService'
+import authService from '../../api/services/AuthService'
 const route = useRoute()
 const router = useRouter()
 

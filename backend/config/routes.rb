@@ -17,6 +17,11 @@ Rails.application.routes.draw do
       namespace :admin do
         resources :books
       end
+      resources :orders, only: [:index, :show, :create]
+      get  '/cart',              to: 'cart#show'
+      post '/cart/add',          to: 'cart#add_item'
+      patch '/cart/item/:id',    to: 'cart#update_item'
+      delete '/cart/item/:id',   to: 'cart#remove_item'
     end
   end
 end

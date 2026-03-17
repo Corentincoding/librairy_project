@@ -26,6 +26,8 @@ class User < ApplicationRecord
     role == "subscriber"
   end
 
+  has_many :orders, dependent: :nullify
+
   private
 
   def password_complexity

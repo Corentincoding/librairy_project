@@ -15,6 +15,7 @@
 
         <template v-if="isAuthenticated && user">
           <span>Hello {{ user.email }}</span>
+          <RouterLink to="/cart" class="hover:opacity-80">Panier ({{ cartStore.totalItems }})</RouterLink>
           <button @click="logout">Logout</button>
         </template>
       </div>
@@ -25,9 +26,11 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { useAuthStore } from '../stores/AuthStore'
+import { useCartStore } from '../stores/CartStore'
 import { useNavigation } from '../router/navigation'
 
 const authStore = useAuthStore()
+const cartStore = useCartStore()
 const { user, isAuthenticated } = storeToRefs(authStore)
 
 const navigation = useNavigation()

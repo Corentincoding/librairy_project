@@ -13,7 +13,8 @@ Book.destroy_all
 
 User.create!(
   email: 'coco@test.fr',
-  password: '$Ckoll22.$'
+  password: '$Ckoll22.$',
+  role: "admin"
 )
 
 puts "User Created ✅"

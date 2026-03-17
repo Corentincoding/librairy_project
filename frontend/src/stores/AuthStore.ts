@@ -1,17 +1,20 @@
 import { defineStore } from 'pinia'
-import authService from '../api/modules/AuthService'
+import authService from '../api/services/AuthService'
 import { decodeJwt } from '../utils/Jwt'
 import type { JwtPayload } from '../types/Jwt'
+import router from '../router'
 
 interface AuthState {
   accessToken: string | null,
   user: JwtPayload | null,
+  isInitialized: boolean
 }
 
 export const useAuthStore = defineStore('auth', {
   state: (): AuthState => ({
     accessToken: null,
     user: null,
+    isInitialized: false,
   }),
   // un getter est une valeur dérivée du state, calculé automatiquement et synchronisée.
   // équivalent au computed dans un store
@@ -47,10 +50,11 @@ export const useAuthStore = defineStore('auth', {
       try {
         const { access_token } = await authService.refresh()
         this.setSession(access_token)
-
       } catch {
         this.accessToken = null
         this.user = null
+      } finally {
+        this.isInitialized = true
       }
     },
 
@@ -64,6 +68,7 @@ export const useAuthStore = defineStore('auth', {
       }
         this.accessToken = null
         this.user = null
+        router.push({name: "home"})
     }
   }
 })

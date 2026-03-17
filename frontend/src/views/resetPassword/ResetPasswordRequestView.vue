@@ -13,7 +13,7 @@
             placeholder="Votre email"
             required
           />
-          <button :disabled="loading">Envoyer</button>
+          <button class="btn" :disabled="loading">Envoyer</button>
         </form>
 
         <p v-else>
@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import authService from '../../api/modules/AuthService'
+import authService from '../../api/services/AuthService'
 
 const email = ref('')
 const success = ref(false)
@@ -39,3 +39,11 @@ async function submit() {
   loading.value = false
 }
 </script>
+
+<style scoped>
+
+button {
+    width: 100% !important
+}
+
+</style>

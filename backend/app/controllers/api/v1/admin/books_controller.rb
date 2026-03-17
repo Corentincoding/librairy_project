@@ -2,16 +2,22 @@ module Api
   module V1
     module Admin
       class BooksController < ApplicationController
+        include Rails.application.routes.url_helpers
 
         def index
-        render json: Book.all
+          books = Book.all
+          render json: {
+            books: books.map { |book| book.as_json(only: [:id, :title, :author, :description, :price, :stock, :category, :available]) }
+          }
+          puts books
         end
-
 
         def show
           book = Book.find(params[:id])
+          puts book.cover_image
           render json: {
-            book: book
+            book: book,
+            cover_image: book.cover_image.attached? ? url_for(book.cover_image) : "pas d'image",
           }
         end
 
@@ -45,10 +51,15 @@ module Api
 
         def destroy
           book = Book.find(params[:id])
-          book.destroy
+          if book.destroy
           render json: {
             message: "Book deleted successfully"
           }, status: :ok
+          else
+            render json: {
+              errors: book.errors.full_messages
+            }, status: :unprocessable_entity
+          end
         end
 
         private

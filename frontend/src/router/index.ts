@@ -18,18 +18,20 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, _from, next) => {
   const auth = useAuthStore()
 
-  if (to.meta.public) {
-    return next()
+  if (!auth.isInitialized) {
+    return next(false)
   }
+
+  if (to.meta.public) return next()
 
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
     return next({ name: 'login' })
   }
 
-  if (to.meta.adminOnly && auth.user?.role !== 'admin') {
+  if (to.meta.adminOnly && (!auth.user || auth.user.role !== 'admin')) {
     return next({ name: 'home' })
   }
 

@@ -10,7 +10,10 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useAuthStore } from './stores/AuthStore'
+import { useCartStore } from './stores/CartStore'
 import NavbarComponent from './components/NavbarComponent.vue'
+
+const cartStore = useCartStore()
 
 const authStore = useAuthStore()
 
@@ -19,6 +22,8 @@ onMounted(async () => {
     await authStore.refreshToken()
   } catch {
     authStore.logout()
+  } finally {
+    cartStore.fetchCart()
   }
 })
 </script>
