@@ -23,7 +23,7 @@ onMounted(async () => {
   } catch {
     authStore.logout()
   } finally {
-    cartStore.fetchCart()
+    await cartStore.fetchCart()
   }
 })
 </script>

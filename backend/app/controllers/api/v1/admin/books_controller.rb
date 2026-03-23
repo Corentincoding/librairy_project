@@ -7,9 +7,8 @@ module Api
         def index
           books = Book.all
           render json: {
-            books: books.map { |book| book.as_json(only: [:id, :title, :author, :description, :price, :stock, :category, :available]) }
+            books: books.map { |book| book.as_json(only: [ :id, :title, :author, :description, :price, :stock, :category, :available ]) }
           }
-          puts books
         end
 
         def show
@@ -17,7 +16,7 @@ module Api
           puts book.cover_image
           render json: {
             book: book,
-            cover_image: book.cover_image.attached? ? url_for(book.cover_image) : "pas d'image",
+            cover_image: book.cover_image.attached? ? url_for(book.cover_image) : "pas d'image"
           }
         end
 

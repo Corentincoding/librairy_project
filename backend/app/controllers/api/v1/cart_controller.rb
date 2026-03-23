@@ -3,6 +3,7 @@ module Api
     class CartController < ApplicationController
       def show
         cart = current_cart
+        puts cart.inspect
         render json: serialize_cart(cart)
       end
 
@@ -38,7 +39,6 @@ module Api
       private
 
       def current_cart
-        puts current_user()
         current_user.orders.find_or_create_by(status: :cart)
       end
 
@@ -51,7 +51,7 @@ module Api
               id: item.id,
               quantity: item.quantity,
               unit_price: item.unit_price.to_f,
-              book: item.book.as_json(only: [:id, :title, :author, :price, :description, :category, :stock, :available], methods: [] )
+              book: item.book.as_json(only: [ :id, :title, :author, :price, :description, :category, :stock, :available ], methods: [])
             }
           end
         }

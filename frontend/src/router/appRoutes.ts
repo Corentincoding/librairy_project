@@ -8,6 +8,8 @@ import BookView from '../views/book/BooksView.vue'
 import BookDetails from '../views/book/BookDetails.vue'
 import AdminBookForm from '../views/admin/AdminBookForm.vue'
 import CartView from '../views/cart/CartView.vue'
+import SuccessView from '../views/stripe/SuccessView.vue'
+import CancelView from '../views/stripe/CancelView.vue'
 
 export type AppRoute = {
   name: string
@@ -111,4 +113,15 @@ export const appRoutes: AppRoute[] = [
     requiresAuth: true,
     label: 'Panier'
   },
+  // Stripe routes
+  {
+    path: '/success',
+    name: 'success',
+    component: SuccessView
+  },
+  {
+    path: '/cancel',
+    name: 'cancel',
+    component: CancelView
+  }
 ]

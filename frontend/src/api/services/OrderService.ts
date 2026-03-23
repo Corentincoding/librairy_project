@@ -6,9 +6,10 @@ type OrderItemPayload = {
 }
 
 export default {
+
   async createOrder(items: OrderItemPayload[]) {
     const response = await api.post('/orders', { order: { items } })
-    return response.data
+      window.location.href = response.data.checkout_url
   },
   async getOrders() {
     const response = await api.get('/orders')

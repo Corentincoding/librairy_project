@@ -1,4 +1,3 @@
-// stores/cartStore.ts
 import { defineStore } from 'pinia'
 import { CartService } from '../api/services/CartService'
 

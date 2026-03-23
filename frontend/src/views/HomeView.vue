@@ -20,6 +20,5 @@
 import { useAuthStore } from '../stores/AuthStore';
 const authStore = useAuthStore()
 const user = authStore.user
-console.log("user value", user);
 
 </script>

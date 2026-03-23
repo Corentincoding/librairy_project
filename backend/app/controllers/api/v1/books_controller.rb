@@ -27,7 +27,7 @@ module Api
 
       def book_json(book)
         book.as_json(
-          only: [ :id, :title, :author, :description, :price, :category, :stock, :available]
+          only: [ :id, :title, :author, :description, :price, :category, :stock, :available ]
         ).merge(
           price: book.price.to_f
         )

@@ -15,12 +15,12 @@ module Api
 
       def create
         items = params.require(:order).require(:items)
+
         if items.empty?
-          render json: { error: 'No items provided' }, status: :unprocessable_entity
-          return
+          return render json: { error: "No items provided" }, status: :unprocessable_entity
         end
 
-        order = @current_user.orders.new(status: 'pending')
+        order = @current_user.orders.new(status: "pending")
 
         ActiveRecord::Base.transaction do
           total_price = 0
@@ -28,13 +28,9 @@ module Api
           items.each do |item|
             book = Book.find(item[:book_id])
             quantity = item[:quantity].to_i
-            if quantity <= 0
-              raise ActiveRecord::Rollback, 'Quantity must be at least 1'
-            end
-            if book.stock < quantity
-              render json: { error: "Stock insuffisant pour #{book.title}" }, status: :unprocessable_entity
-              return
-            end
+
+            raise StandardError, "Quantity must be at least 1" if quantity <= 0
+            raise StandardError, "Stock insuffisant pour #{book.title}" if book.stock < quantity
 
             unit_price = book.price.to_d
             total_price += unit_price * quantity
@@ -52,12 +48,30 @@ module Api
           order.save!
         end
 
-        render json: { order: order.as_json(include: { order_items: { include: :book } }) }, status: :created
+        session = StripeService::Client.instance.create_checkout_session(order)
+
+        render json: {
+          order: order,
+          checkout_url: session.url,
+        }, status: :created
+
       rescue ActiveRecord::RecordNotFound
-        render json: { error: 'Book not found' }, status: :not_found
-      rescue ActiveRecord::RecordInvalid => e
-        render json: { error: e.record.errors.full_messages.join(', ') }, status: :unprocessable_entity
+        render json: { error: "Book not found" }, status: :not_found
+
+      rescue StandardError => e
+        render json: { error: e.message }, status: :unprocessable_entity
+      end
+
+      def cancel
+        session = Stripe::Checkout::Session.retrieve(params[:session_id])
+        order = Order.find_by(id: session.metadata.order_id)
+
+        order&.cancel!
+
+        render json: { success: true }
       end
     end
+
+
   end
 end
